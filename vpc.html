@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Value Proposition Canvas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #000;
+        }
+        
+        .description {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            font-size: 1.05em;
+        }
+        
+        .canvas {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .square {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            border: 3px solid #000;
+            overflow: hidden;
+            display: flex;
+        }
+        
+        .diagonal {
+            position: absolute;
+            width: 778px;
+            height: 3px;
+            background: #000;
+            bottom: 0;
+            left: 0;
+            transform-origin: bottom left;
+            transform: rotate(45deg);
+            z-index: 1;
+        }
+        
+        .diagonal-top {
+            position: absolute;
+            width: 389px;
+            height: 3px;
+            background: #000;
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+            transform: rotate(45deg);
+            z-index: 1;
+        }
+        
+        .diagonal-bottom {
+            position: absolute;
+            width: 389px;
+            height: 3px;
+            background: #000;
+            bottom: 0;
+            left: 0;
+            transform-origin: bottom left;
+            transform: rotate(-45deg);
+            z-index: 1;
+        }
+        
+        .square-section {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .products {
+            width: 50%;
+            height: 100%;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .right-column {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .gain-creators {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            border-bottom: 3px solid #000;
+        }
+        
+        .pain-relievers {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .circle {
+            position: relative;
+            width: 550px;
+            height: 550px;
+            border: 3px solid #000;
+            border-radius: 50%;
+        }
+        
+        .circle-divider-top {
+            position: absolute;
+            width: 270px;
+            height: 3px;
+            background: #000;
+            left: 50%;
+            top: 50%;
+            transform-origin: left center;
+            transform: rotate(-60deg);
+            z-index: 1;
+        }
+        
+        .circle-divider-left {
+            position: absolute;
+            width: 270px;
+            height: 3px;
+            background: #000;
+            left: 50%;
+            top: 50%;
+            transform-origin: left center;
+            transform: rotate(180deg);
+            z-index: 1;
+        }
+        
+        .circle-divider-bottom {
+            position: absolute;
+            width: 270px;
+            height: 3px;
+            background: #000;
+            left: 50%;
+            top: 50%;
+            transform-origin: left center;
+            transform: rotate(60deg);
+            z-index: 1;
+        }
+        
+        .circle-section {
+            position: absolute;
+        }
+        
+        .gains-section {
+            top: 60px;
+            left: 60px;
+            width: 35%;
+            padding: 20px;
+            z-index: 2;
+        }
+        
+        .pains-section {
+            bottom: 60px;
+            left: 60px;
+            width: 35%;
+            padding: 20px;
+            z-index: 2;
+        }
+        
+        .customer-icon {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 130px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        
+        .icon-person {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            position: relative;
+            top: -12px;
+        }
+        
+        .icon-person::after {
+            content: '';
+            position: absolute;
+            bottom: -38px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75px;
+            height: 55px;
+            background: white;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .customer-jobs {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 180px;
+            z-index: 2;
+        }
+        
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #000;
+        }
+        
+        h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        
+        p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+        
+        .arrow {
+            width: 40px;
+            height: 3px;
+            background: #000;
+            position: relative;
+            align-self: center;
+        }
+        
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid #000;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+        
+        .arrow::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-right: 10px solid #000;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+        
+        @media (max-width: 1200px) {
+            .canvas {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+                margin: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Value Proposition Canvas</h1>
+        <p class="description">
+            Identify your customer's major Jobs-to-be-done, the pains they face when trying to accomplish their Jobs-to-be-done and the gains they perceive by getting their jobs done. Define the most important components of your offering, how you relieve pain and create gains for your customers
+        </p>
+        
+        <div class="canvas">
+            <div class="square">
+                <div class="diagonal"></div>
+                <div class="diagonal-top"></div>
+                <div class="diagonal-bottom"></div>
+                
+                <div class="square-section products">
+                    <h2>Products<br>& Services</h2>
+                    <p>List what products and services that help our customers satisfy their needs</p>
+                </div>
+                
+                <div class="right-column">
+                    <div class="gain-creators">
+                        <h3>Gain Creators</h3>
+                        <p>Describe how your product and services create customer gains</p>
+                    </div>
+                    
+                    <div class="pain-relievers">
+                        <h3>Pain Relievers</h3>
+                        <p>Describe how your products and services alleviate customer pains</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="arrow"></div>
+            
+            <div class="circle">
+                <div class="circle-divider-top"></div>
+                <div class="circle-divider-bottom"></div>
+                <div class="circle-divider-left"></div>
+                
+                <div class="circle-section gains-section">
+                    <h3>Gains</h3>
+                    <p>Describe the benefits your customer expects and/or desires, including emotions</p>
+                </div>
+                
+                <div class="circle-section pains-section">
+                    <h3>Pains</h3>
+                    <p>Describe negative emotions, undesired costs, risks, or hurdles</p>
+                </div>
+                
+                <div class="customer-icon">
+                    <div class="icon-person"></div>
+                </div>
+                
+                <div class="customer-jobs">
+                    <h3>Customer Jobs</h3>
+                    <p>Describe what a specific customer segment is trying to get done</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
